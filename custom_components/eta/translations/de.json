@@ -51,5 +51,82 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "active_errors": {
+        "name": "Aktive Störungen"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Störung"
+      }
+    }
+  },
+  "services": {
+    "set_value": {
+      "name": "Wert setzen",
+      "description": "Schreibt einen Wert in die ETA-Heizung. Nur verfügbar, wenn Schreiben in den Optionen erlaubt ist.",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "ETA-Entität, deren Variable geschrieben werden soll. Entweder dies oder URI angeben."
+        },
+        "uri": {
+          "name": "URI",
+          "description": "URI der ETA-Variable, z. B. /112/10021/0/0/12001 (siehe Attribut 'uri' der Entität)."
+        },
+        "config_entry_id": {
+          "name": "Heizung",
+          "description": "Nur nötig bei Angabe einer URI und mehreren eingerichteten ETA-Heizungen."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Neuer Wert in der angezeigten Einheit oder der Text der Auswahl."
+        },
+        "raw": {
+          "name": "Rohwert",
+          "description": "Wert unverändert als Rohwert an die API senden (ohne Skalierung)."
+        },
+        "begin": {
+          "name": "Beginn",
+          "description": "Beginn eines Zeitfensters (HH:MM), nur für Zeitfenster-Variablen."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Ende eines Zeitfensters (HH:MM), nur für Zeitfenster-Variablen."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "write_not_allowed": {
+      "message": "Schreiben in die Heizung ist in den Integrationsoptionen deaktiviert."
+    },
+    "write_failed": {
+      "message": "Schreiben von {uri} fehlgeschlagen: {error}"
+    },
+    "invalid_option": {
+      "message": "{option} ist keine gültige Auswahl."
+    },
+    "invalid_number": {
+      "message": "{value} ist keine Zahl."
+    },
+    "out_of_range": {
+      "message": "{value} liegt außerhalb des erlaubten Bereichs {min} bis {max}."
+    },
+    "variable_read_only": {
+      "message": "Die Variable {uri} kann nur gelesen werden."
+    },
+    "entity_not_writable": {
+      "message": "Diese Entität gehört zu keiner ETA-Heizung mit erlaubtem Schreiben."
+    },
+    "entry_not_writable": {
+      "message": "Keine ETA-Heizung mit erlaubtem Schreiben gefunden. Bei mehreren Heizungen config_entry_id angeben."
+    },
+    "invalid_time": {
+      "message": "{value} ist keine gültige Uhrzeit (HH:MM)."
+    }
   }
 }

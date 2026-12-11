@@ -5,7 +5,7 @@
 
 Custom-Integration für Heizungen von **ETA Heiztechnik** (Pellets, Hackgut, Scheitholz, Wärmepumpe …) mit ETAtouch-Bedienung. Die Integration spricht lokal die REST-API der Heizung an (`http://<IP>:8080/user/...`) und soll alle verfügbaren Werte als Sensoren und, wenn erlaubt, als steuerbare Entitäten bereitstellen.
 
-> **Status:** frühes Gerüst. Einrichtung und Verbindungstest funktionieren, Entitäten folgen.
+> **Status:** frühe Version. Einrichtung, Sensoren und (optional) schreibbare Entitäten sind vorhanden.
 
 ## Voraussetzungen
 
@@ -36,6 +36,34 @@ Ordner `custom_components/eta` nach `config/custom_components/eta` kopieren und 
 | --- | --- | --- |
 | Schreiben erlauben | aus | Nur wenn aktiviert, darf die Integration Werte (Sollwerte, Betriebsarten, Schalter) in die Heizung schreiben. Sonst ist sie rein lesend. |
 | Abfrageintervall | 60 s | Wie oft Werte abgefragt werden |
+
+## Entitäten
+
+Beim Start liest die Integration einmal das Menü der Heizung (`/user/menu`) und zu jedem Eintrag die Metadaten (`/user/varinfo`). Daraus entstehen automatisch die passenden Entitäten, deshalb funktioniert das mit jedem ETA-Modell. Jedes Modul der Heizung (Kessel, Puffer, Heizkreis, Warmwasser …) wird ein eigenes Gerät.
+
+| Variable in der Heizung | Nur lesen (Standard) | Mit „Schreiben erlauben“ und schreibbar |
+| --- | --- | --- |
+| Zahlenwert (Temperatur, Leistung, Gewicht …) | `sensor` mit Einheit | `number` mit Min/Max aus der Heizung |
+| Ein/Aus, Ja/Nein | `binary_sensor` | `switch` |
+| Auswahl (z. B. Betriebsart) | `sensor` (Aufzählung) | `select` |
+| Text, Zeitfenster | `sensor` (Zeitfenster standardmäßig deaktiviert) | `sensor`, schreibbar über den Dienst `eta.set_value` |
+
+Dazu kommen `binary_sensor` *Störung* und `sensor` *Aktive Störungen* aus `/user/errors`. Jede Entität hat das Attribut `uri`.
+
+### Dienst `eta.set_value`
+
+Nur vorhanden, wenn bei mindestens einer Heizung „Schreiben erlauben“ aktiv ist.
+
+```yaml
+service: eta.set_value
+data:
+  uri: /120/10101/12113/0/1082   # oder entity_id: ...
+  value: 21                      # Anzeigewert, bei Auswahlen der Text
+  begin: "06:00"                 # nur für Zeitfenster
+  end: "22:00"
+```
+
+Werte werden vor dem Schreiben gegen Min/Max der Heizung geprüft. Mit `raw: true` wird der Wert unverändert gesendet.
 
 ## English
 
