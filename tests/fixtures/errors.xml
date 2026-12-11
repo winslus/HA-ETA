@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <errors uri="/user/errors">
+    <fub uri="/112/10021" name="Kessel">
+      <error msg="Abgasfühler unterbrochen" priority="Error" time="2026-12-01 12:47:50">Fühler prüfen</error>
+    </fub>
+    <fub uri="/112/10101" name="HK1"/>
+  </errors>
+</eta>

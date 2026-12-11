@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <varInfo uri="/user/varinfo/112/10021/0/0/12080">
+    <variable uri="112/10021/0/0/12080" name="Ein/Aus Taste" fullName="Kessel &gt; Ein/Aus Taste" unit="" decPlaces="0" scaleFactor="1" advTextOffset="1802" isWritable="1">
+      <type>TEXT</type>
+      <validValues>
+        <value strValue="Aus">1802</value>
+        <value strValue="Ein">1803</value>
+      </validValues>
+    </variable>
+  </varInfo>
+</eta>

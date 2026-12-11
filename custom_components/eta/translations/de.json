@@ -12,14 +12,29 @@
           "host": "IP-Adresse oder Hostname der ETA-Heizung.",
           "port": "Port der ETA REST-API (Standard 8080)."
         }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Ändere die Adresse deiner ETA-Heizung.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der ETA-Heizung.",
+          "port": "Port der ETA REST-API (Standard 8080)."
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung fehlgeschlagen",
-      "unknown": "Unerwarteter Fehler"
+      "unknown": "Unerwarteter Fehler",
+      "invalid_response": "Das Gerät antwortet, aber nicht wie eine ETA-Heizung (ETAtouch REST-API).",
+      "empty_menu": "Die ETA-Heizung hat ein leeres Menü geliefert."
     },
     "abort": {
-      "already_configured": "Gerät ist bereits eingerichtet"
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "reconfigure_successful": "Verbindung aktualisiert"
     }
   },
   "options": {
@@ -31,7 +46,8 @@
           "scan_interval": "Abfrageintervall (Sekunden)"
         },
         "data_description": {
-          "allow_write": "Ist dies deaktiviert, liest die Integration nur Werte. Aktivieren, um Sollwerte, Betriebsarten und Schalter aus Home Assistant zu ändern."
+          "allow_write": "Deaktiviert (Standard): Die Integration liest nur Werte und sendet nie etwas an die Heizung. Nur aktivieren, wenn Home Assistant Sollwerte, Betriebsarten und Schalter ändern soll. Falsche Werte können den Heizbetrieb beeinflussen.",
+          "scan_interval": "Wie oft Werte von der Heizung gelesen werden (10 bis 3600 Sekunden)."
         }
       }
     }

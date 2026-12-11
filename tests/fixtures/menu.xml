@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <menu uri="/user/menu">
+    <fub uri="/112/10021" name="Kessel">
+      <object uri="/112/10021/0/0/12080" name="Ein/Aus Taste"/>
+      <object uri="/112/10021/0/0/12000" name="Kessel">
+        <object uri="/112/10021/0/11109/0" name="Kesseltemperatur"/>
+      </object>
+    </fub>
+    <fub uri="/112/10101" name="HK1">
+      <object uri="/112/10101/0/0/12111" name="Heizkurve"/>
+    </fub>
+  </menu>
+</eta>

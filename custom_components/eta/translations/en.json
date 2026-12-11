@@ -12,14 +12,29 @@
           "host": "IP address or hostname of the ETA heating system.",
           "port": "Port of the ETA REST API (default 8080)."
         }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Change the address of your ETA heating system.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the ETA heating system.",
+          "port": "Port of the ETA REST API (default 8080)."
+        }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect",
-      "unknown": "Unexpected error"
+      "unknown": "Unexpected error",
+      "invalid_response": "The device answered, but not like an ETA heating system (ETAtouch REST API).",
+      "empty_menu": "The ETA heating system returned an empty menu."
     },
     "abort": {
-      "already_configured": "Device is already configured"
+      "already_configured": "Device is already configured",
+      "reconfigure_successful": "Connection updated"
     }
   },
   "options": {
@@ -31,7 +46,8 @@
           "scan_interval": "Polling interval (seconds)"
         },
         "data_description": {
-          "allow_write": "If disabled, the integration only reads values. Enable to change setpoints, modes and switches from Home Assistant."
+          "allow_write": "If disabled (default), the integration only reads values and never sends anything to the heating system. Enable only if Home Assistant should change setpoints, modes and switches. Wrong values can affect your heating.",
+          "scan_interval": "How often values are read from the heating system (10 to 3600 seconds)."
         }
       }
     }

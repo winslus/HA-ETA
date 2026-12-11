@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <value uri="/user/var/112/10021/0/11109/0" strValue="65,3" unit="°C" decPlaces="1" scaleFactor="10" advTextOffset="0">653</value>
+</eta>

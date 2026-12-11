@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from typing import Any
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
@@ -14,7 +17,17 @@ from .const import CONF_ALLOW_WRITE, DEFAULT_ALLOW_WRITE
 # Plattformen (sensor, number, select, switch, ...) folgen in späteren Schritten.
 PLATFORMS: list[Platform] = []
 
-type EtaConfigEntry = ConfigEntry[EtaApiClient]
+
+@dataclass
+class EtaRuntimeData:
+    """Laufzeitdaten eines Config-Eintrags."""
+
+    client: EtaApiClient
+    # Wird vom Coordinator-Schritt gesetzt (EtaDataUpdateCoordinator).
+    coordinator: Any | None = None
+
+
+type EtaConfigEntry = ConfigEntry[EtaRuntimeData]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: EtaConfigEntry) -> bool:
@@ -30,7 +43,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: EtaConfigEntry) -> bool:
     except EtaApiError as err:
         raise ConfigEntryNotReady(str(err)) from err
 
-    entry.runtime_data = client
+    entry.runtime_data = EtaRuntimeData(client=client)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
