@@ -108,10 +108,10 @@
       "message": "Schreiben von {uri} fehlgeschlagen: {error}"
     },
     "invalid_option": {
-      "message": "'{option}' ist keine gültige Auswahl."
+      "message": "{option} ist keine gültige Auswahl."
     },
     "invalid_number": {
-      "message": "'{value}' ist keine Zahl."
+      "message": "{value} ist keine Zahl."
     },
     "out_of_range": {
       "message": "{value} liegt außerhalb des erlaubten Bereichs {min} bis {max}."
@@ -126,7 +126,7 @@
       "message": "Keine ETA-Heizung mit erlaubtem Schreiben gefunden. Bei mehreren Heizungen config_entry_id angeben."
     },
     "invalid_time": {
-      "message": "'{value}' ist keine gültige Uhrzeit (HH:MM)."
+      "message": "{value} ist keine gültige Uhrzeit (HH:MM)."
     }
   }
 }

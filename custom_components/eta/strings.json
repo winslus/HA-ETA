@@ -108,10 +108,10 @@
       "message": "Writing {uri} failed: {error}"
     },
     "invalid_option": {
-      "message": "'{option}' is not a valid option."
+      "message": "{option} is not a valid option."
     },
     "invalid_number": {
-      "message": "'{value}' is not a number."
+      "message": "{value} is not a number."
     },
     "out_of_range": {
       "message": "{value} is outside the allowed range {min} to {max}."
@@ -126,7 +126,7 @@
       "message": "No ETA heating system with writing enabled found. Specify config_entry_id if you have several."
     },
     "invalid_time": {
-      "message": "'{value}' is not a valid time (HH:MM)."
+      "message": "{value} is not a valid time (HH:MM)."
     }
   }
 }
