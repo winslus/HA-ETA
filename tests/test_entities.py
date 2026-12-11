@@ -8,9 +8,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.eta.const import DOMAIN
-from custom_components.eta.entity import entity_names
-from custom_components.eta.variables import EtaKind, EtaVariable, binary_codes
+from custom_components.eta_heiztechnik.const import DOMAIN
+from custom_components.eta_heiztechnik.entity import entity_names
+from custom_components.eta_heiztechnik.variables import EtaKind, EtaVariable, binary_codes
 
 from .fake_eta import make_entry
 

@@ -21,7 +21,7 @@ Custom-Integration für Heizungen von **ETA Heiztechnik** (Pellets, Hackgut, Sch
 
 ### Manuell
 
-Ordner `custom_components/eta` nach `config/custom_components/eta` kopieren und Home Assistant neu starten.
+Ordner `custom_components/eta_heiztechnik` nach `config/custom_components/eta_heiztechnik` kopieren und Home Assistant neu starten.
 
 ## Konfiguration
 
@@ -46,16 +46,16 @@ Beim Start liest die Integration einmal das Menü der Heizung (`/user/menu`) und
 | Zahlenwert (Temperatur, Leistung, Gewicht …) | `sensor` mit Einheit | `number` mit Min/Max aus der Heizung |
 | Ein/Aus, Ja/Nein | `binary_sensor` | `switch` |
 | Auswahl (z. B. Betriebsart) | `sensor` (Aufzählung) | `select` |
-| Text, Zeitfenster | `sensor` (Zeitfenster standardmäßig deaktiviert) | `sensor`, schreibbar über den Dienst `eta.set_value` |
+| Text, Zeitfenster | `sensor` (Zeitfenster standardmäßig deaktiviert) | `sensor`, schreibbar über den Dienst `eta_heiztechnik.set_value` |
 
 Dazu kommen `binary_sensor` *Störung* und `sensor` *Aktive Störungen* aus `/user/errors`. Jede Entität hat das Attribut `uri`.
 
-### Dienst `eta.set_value`
+### Dienst `eta_heiztechnik.set_value`
 
 Nur vorhanden, wenn bei mindestens einer Heizung „Schreiben erlauben“ aktiv ist.
 
 ```yaml
-service: eta.set_value
+service: eta_heiztechnik.set_value
 data:
   uri: /120/10101/12113/0/1082   # oder entity_id: ...
   value: 21                      # Anzeigewert, bei Auswahlen der Text

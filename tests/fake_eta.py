@@ -9,15 +9,15 @@ from unittest.mock import patch
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.eta.api import (
+from custom_components.eta_heiztechnik.api import (
     EtaApiError,
     EtaConnectionError,
     EtaErrorEntry,
     EtaValue,
     EtaVarInfo,
 )
-from custom_components.eta.api import EtaMenuNode as Node
-from custom_components.eta.const import CONF_ALLOW_WRITE, DOMAIN
+from custom_components.eta_heiztechnik.api import EtaMenuNode as Node
+from custom_components.eta_heiztechnik.const import CONF_ALLOW_WRITE, DOMAIN
 
 
 def VarInfo(
@@ -203,7 +203,7 @@ class FakeEtaClient:
 @pytest.fixture
 def fake_client():
     client = FakeEtaClient()
-    with patch("custom_components.eta.EtaApiClient", return_value=client) as cls:
+    with patch("custom_components.eta_heiztechnik.EtaApiClient", return_value=client) as cls:
 
         def make(*args, **kwargs):
             client.allow_write = kwargs.get("allow_write", False)
