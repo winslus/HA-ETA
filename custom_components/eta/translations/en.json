@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect ETA heating system",
+        "description": "Enter the address of your ETA heating system. The ETAtouch web services (REST API) must be enabled on the device.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the ETA heating system.",
+          "port": "Port of the ETA REST API (default 8080)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ETA options",
+        "data": {
+          "allow_write": "Allow writing values to the heating system",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "allow_write": "If disabled, the integration only reads values. Enable to change setpoints, modes and switches from Home Assistant."
+        }
+      }
+    }
+  }
+}
