@@ -1,0 +1,13 @@
+{
+  "domain": "eta",
+  "name": "ETA Heizung",
+  "codeowners": ["@winslus"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/winslus/HA-ETA",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/winslus/HA-ETA/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

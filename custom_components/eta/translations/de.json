@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ETA-Heizung verbinden",
+        "description": "Gib die Adresse deiner ETA-Heizung ein. Die ETAtouch-Webservices (REST-API) müssen am Gerät aktiviert sein.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der ETA-Heizung.",
+          "port": "Port der ETA REST-API (Standard 8080)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ETA-Optionen",
+        "data": {
+          "allow_write": "Schreiben von Werten in die Heizung erlauben",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "allow_write": "Ist dies deaktiviert, liest die Integration nur Werte. Aktivieren, um Sollwerte, Betriebsarten und Schalter aus Home Assistant zu ändern."
+        }
+      }
+    }
+  }
+}
