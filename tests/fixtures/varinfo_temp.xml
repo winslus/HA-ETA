@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <varInfo uri="/user/varinfo/112/10021/0/11109/0">
+    <variable uri="112/10021/0/11109/0" name="Kesseltemperatur" fullName="Kessel &gt; Kessel &gt; Kesseltemperatur" unit="°C" decPlaces="1" scaleFactor="10" advTextOffset="0" isWritable="0">
+      <type>DEFAULT</type>
+      <validValues/>
+    </variable>
+  </varInfo>
+</eta>

@@ -1,0 +1,32 @@
+set_value:
+  fields:
+    entity_id:
+      example: number.kessel_kesselsolltemperatur
+      selector:
+        entity:
+          integration: eta
+    uri:
+      example: "/112/10021/0/0/12001"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: eta
+    value:
+      required: true
+      example: 70
+      selector:
+        text:
+    raw:
+      default: false
+      selector:
+        boolean:
+    begin:
+      example: "06:00"
+      selector:
+        text:
+    end:
+      example: "22:00"
+      selector:
+        text:

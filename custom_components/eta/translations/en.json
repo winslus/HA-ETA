@@ -51,5 +51,82 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "active_errors": {
+        "name": "Active errors"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Error"
+      }
+    }
+  },
+  "services": {
+    "set_value": {
+      "name": "Set value",
+      "description": "Writes a value to the ETA heating system. Only available if writing is allowed in the options.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "ETA entity whose variable should be written. Use either this or URI."
+        },
+        "uri": {
+          "name": "URI",
+          "description": "ETA variable URI, e.g. /112/10021/0/0/12001 (see the entity attribute 'uri')."
+        },
+        "config_entry_id": {
+          "name": "Heating system",
+          "description": "Only needed with a URI if more than one ETA heating system is set up."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value in the displayed unit, or the option text for choice values."
+        },
+        "raw": {
+          "name": "Raw value",
+          "description": "Send the value unchanged as raw API value (no scaling)."
+        },
+        "begin": {
+          "name": "Begin",
+          "description": "Start of a time slot (HH:MM), only for time slot variables."
+        },
+        "end": {
+          "name": "End",
+          "description": "End of a time slot (HH:MM), only for time slot variables."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "write_not_allowed": {
+      "message": "Writing to the heating system is disabled in the integration options."
+    },
+    "write_failed": {
+      "message": "Writing {uri} failed: {error}"
+    },
+    "invalid_option": {
+      "message": "'{option}' is not a valid option."
+    },
+    "invalid_number": {
+      "message": "'{value}' is not a number."
+    },
+    "out_of_range": {
+      "message": "{value} is outside the allowed range {min} to {max}."
+    },
+    "variable_read_only": {
+      "message": "The variable {uri} is read-only."
+    },
+    "entity_not_writable": {
+      "message": "This entity does not belong to an ETA heating system with writing enabled."
+    },
+    "entry_not_writable": {
+      "message": "No ETA heating system with writing enabled found. Specify config_entry_id if you have several."
+    },
+    "invalid_time": {
+      "message": "'{value}' is not a valid time (HH:MM)."
+    }
   }
 }

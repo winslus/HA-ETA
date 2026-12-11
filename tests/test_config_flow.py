@@ -10,12 +10,22 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.eta.const import CONF_ALLOW_WRITE, DOMAIN
 
-from .conftest import BASE, ENTRY_DATA, HOST, PORT, assert_read_only, fixture
+from .conftest import (
+    BASE,
+    ENTRY_DATA,
+    HOST,
+    PORT,
+    assert_read_only,
+    fixture,
+    mock_device_values,
+)
 
 
 def _mock_device(aioclient_mock) -> None:
     aioclient_mock.get(f"{BASE}/user/api", text=fixture("api.xml"))
     aioclient_mock.get(f"{BASE}/user/menu", text=fixture("menu.xml"))
+    # Für den Coordinator: Variablen-Erkennung und Werte (nur GET).
+    mock_device_values(aioclient_mock)
 
 
 async def test_user_flow_success(hass: HomeAssistant, aioclient_mock) -> None:
