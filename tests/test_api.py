@@ -6,7 +6,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from custom_components.eta.api import (
+from custom_components.eta_heiztechnik.api import (
     EtaApiClient,
     EtaApiError,
     EtaConnectionError,

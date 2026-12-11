@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "eta"
+DOMAIN: Final = "eta_heiztechnik"
 
 # ETAtouch REST-API (Standardport der ETA-Webservices)
 DEFAULT_PORT: Final = 8080

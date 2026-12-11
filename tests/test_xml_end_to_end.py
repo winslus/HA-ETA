@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.eta.const import CONF_ALLOW_WRITE, DOMAIN
+from custom_components.eta_heiztechnik.const import CONF_ALLOW_WRITE, DOMAIN
 
 from .conftest import BASE, ENTRY_DATA, assert_read_only, fixture, mock_device_values
 

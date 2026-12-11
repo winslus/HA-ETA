@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.eta.const import CONF_ALLOW_WRITE, DOMAIN
+from custom_components.eta_heiztechnik.const import CONF_ALLOW_WRITE, DOMAIN
 
 from .conftest import (
     BASE,

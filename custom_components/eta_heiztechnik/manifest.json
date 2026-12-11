@@ -1,5 +1,5 @@
 {
-  "domain": "eta",
+  "domain": "eta_heiztechnik",
   "name": "ETA Heizung",
   "codeowners": ["@winslus"],
   "config_flow": true,
