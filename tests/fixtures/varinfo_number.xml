@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eta version="1.0" xmlns="http://www.eta.co.at/rest/v1">
+  <varInfo uri="/user/varinfo/112/10101/0/0/12111">
+    <variable uri="112/10101/0/0/12111" name="Heizkurve" fullName="HK1 &gt; Heizkurve" unit="" decPlaces="2" scaleFactor="100" advTextOffset="0" isWritable="1">
+      <type>DEFAULT</type>
+      <validValues>
+        <min strValue="0,20">20</min>
+        <max strValue="3,50">350</max>
+        <def strValue="1,20">120</def>
+      </validValues>
+    </variable>
+  </varInfo>
+</eta>
